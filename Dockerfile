@@ -11,4 +11,5 @@ RUN cd /usr/src/technical-blog-wordpress \
     && mv docker/uploads.ini /usr/local/etc/php/conf.d/uploads.ini \
     && mv docker/apache-limits.conf /etc/apache2/conf-enabled/zz-limits.conf \
     && mv docker/install-site.sh /usr/local/bin/install-site \
-    && rmdir docker
+    && rmdir docker \
+    && apache2ctl -t
