@@ -39,6 +39,29 @@ h3 {
     margin-bottom: 5px;
 }
 
+/* Headings in a post. The sidebar's h2 keeps the size above. */
+article h2,
+article h3,
+article h4 {
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+article h2 {
+    font-size: 28px;
+    margin: 40px 0 12px 0;
+}
+
+article h3 {
+    font-size: 22px;
+    margin: 30px 0 10px 0;
+}
+
+article h4 {
+    font-size: 18px;
+    margin: 25px 0 8px 0;
+}
+
 #main-header {
     background-color: #10222B;
     padding: 45px 0 45px 0;
@@ -72,7 +95,54 @@ ul {
     padding: 0;
     margin: 0;
     list-style: none;
+}
 
+/* Lists in a post. Lists elsewhere, as in the sidebar, have no bullets. */
+article ul,
+article ol {
+    margin: 0 0 15px 0;
+    padding-left: 25px;
+}
+
+article ul {
+    list-style: disc;
+}
+
+article ol {
+    list-style: decimal;
+}
+
+article li {
+    margin-bottom: 5px;
+}
+
+article li > ul,
+article li > ol {
+    margin: 5px 0 0 0;
+}
+
+/* Galleries made before WordPress 5.9 are lists of images. */
+article .blocks-gallery-grid {
+    list-style: none;
+    padding-left: 0;
+}
+
+article blockquote {
+    margin: 0 0 15px 0;
+    padding-left: 20px;
+    border-left: 3px solid #95AB63;
+}
+
+article table {
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+article th,
+article td {
+    padding: 6px 12px;
+    border: 1px solid #555;
+    text-align: left;
 }
 
 strong {
@@ -81,20 +151,37 @@ strong {
 
 pre {
     background: #424242;
-	padding: 10px;
+    padding: 10px;
+    margin: 0 0 15px 0;
+    overflow-x: auto;
 }
 
 code {
-    padding: 10px 25px;
-    font-size: 14px;
+    padding: 2px 5px;
+    font-size: 0.85em;
+    background: #424242;
+    border-radius: 3px;
+}
+
+/* A block of code: the pre has the background and scrolls sideways. */
+pre code {
     display: block;
+    padding: 10px 15px;
+    font-size: 14px;
+    background: none;
+    border-radius: 0;
 }
 
 img {
+    max-width: 100%;
+    height: auto;
+    margin: 10px 0 10px 0;
+    border-radius: 4px;
+}
+
+.collaborators img {
     width: 100%;
     height: 100%;
-    margin: 10px 0 10px 0;
-	border-radius: 2%;
 }
 
 .left-content,
@@ -232,4 +319,9 @@ font-size: 14px;
 
 figure {
   margin: 10px;
+}
+
+/* An image narrower than the post is centered above its caption. */
+article .wp-block-image:not(.alignleft):not(.alignright) {
+    text-align: center;
 }
