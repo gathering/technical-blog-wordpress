@@ -15,6 +15,28 @@ a:hover {
     color: #fff;
 }
 
+/* A link in text is underlined: its color alone is too close to the text's.
+   A post's title, and links that look like buttons, are not. */
+article a,
+.left-content p a,
+.about a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+article > h1:first-child a,
+article .wp-block-button__link,
+article .wp-block-file__button {
+    text-decoration: none;
+}
+
+/* What has the keyboard's focus, on any of the backgrounds. */
+:focus-visible {
+    outline: 2px solid #F6FFE0;
+    outline-offset: 2px;
+}
+
 h1, h2, h3 {
     margin: 0;
 }
@@ -273,8 +295,12 @@ article .blocks-gallery-grid img.small-image {
 }
 
 @media (max-width: 799px) {
+    /* The padding is room for a focus outline, which this would clip. */
     .left-content {
         overflow-x: auto;
+        margin-left: -6px;
+        margin-right: -6px;
+        padding: 0 6px;
     }
 }
 
@@ -431,14 +457,15 @@ code a:hover {
 }
 
 .search-field,
-.search-submit {
+.search-submit,
+.post-password-form input {
     box-sizing: border-box;
     padding: 6px 10px;
     font: inherit;
     font-size: 16px;
     color: #fff;
     background: #424242;
-    border: 1px solid #8a8a8a;
+    border: 1px solid #a8a8a8;
     border-radius: 3px;
 }
 
@@ -451,7 +478,8 @@ code a:hover {
     opacity: 1;
 }
 
-.search-submit {
+.search-submit,
+.post-password-form input[type="submit"] {
     cursor: pointer;
 }
 
@@ -460,6 +488,21 @@ code a:hover {
     padding: 25px 0;
     font-size: 16px;
     background-color: #10222B;
+}
+
+/* As high as their line, to be easy to hit with a finger. */
+.crew-list a,
+.data-box a,
+#main-footer a {
+    display: inline-block;
+}
+
+/* The crew whose posts are shown. */
+.crew-list a[aria-current] {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 #main-footer a {

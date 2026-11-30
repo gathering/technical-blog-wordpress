@@ -22,12 +22,12 @@
             <h2>Collaborators</h2>
         </header>
         <div class="collaborators-list clearfix">
-            <a href="https://www.nexthop.no/"><img src="<?php echo esc_url($static); ?>/img/partners/nexthop.svg" alt="nexthop logo"></a>
-            <a href="https://www.nlogic.no/"><img src="<?php echo esc_url($static); ?>/img/partners/nlogic.svg" alt="nlogic logo"></a>
-            <a href="https://www.arista.com/"><img src="<?php echo esc_url($static); ?>/img/partners/arista.svg" alt="arista logo"></a>
-            <a href="https://www.paloaltonetworks.com/"><img src="<?php echo esc_url($static); ?>/img/partners/palo-alto.svg" alt="palo alto logo"></a>
-            <a href="https://www.globalfiber.no/"><img src="<?php echo esc_url($static); ?>/img/partners/globalfiber.svg" alt="globalfiber logo"></a>
-            <a href="https://www.telenor.no/"><img src="<?php echo esc_url($static); ?>/img/partners/telenor.svg" alt="telenor logo"></a>
+            <a href="https://www.nexthop.no/"><img src="<?php echo esc_url($static); ?>/img/partners/nexthop.svg" alt="Nexthop"></a>
+            <a href="https://www.nlogic.no/"><img src="<?php echo esc_url($static); ?>/img/partners/nlogic.svg" alt="nLogic"></a>
+            <a href="https://www.arista.com/"><img src="<?php echo esc_url($static); ?>/img/partners/arista.svg" alt="Arista"></a>
+            <a href="https://www.paloaltonetworks.com/"><img src="<?php echo esc_url($static); ?>/img/partners/palo-alto.svg" alt="Palo Alto Networks"></a>
+            <a href="https://www.globalfiber.no/"><img src="<?php echo esc_url($static); ?>/img/partners/globalfiber.svg" alt="Globalfiber"></a>
+            <a href="https://www.telenor.no/"><img src="<?php echo esc_url($static); ?>/img/partners/telenor.svg" alt="Telenor"></a>
         </div>
     </div>
 </aside>
