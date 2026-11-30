@@ -1,5 +1,12 @@
 <?php get_header(); ?>
-<section class="left-content">
+<main class="left-content" id="content" tabindex="-1">
+<?php if (is_category()) : ?>
+    <h1 class="page-title">Posts from <?php echo esc_html(single_cat_title('', false)); ?></h1>
+<?php elseif (is_search()) : ?>
+    <h1 class="page-title">Search results for “<?php echo get_search_query(); ?>”</h1>
+<?php elseif (is_archive()) : ?>
+    <h1 class="page-title"><?php echo wp_kses_post(get_the_archive_title()); ?></h1>
+<?php endif; ?>
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
     <article>
         <h1><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h1>
@@ -26,14 +33,19 @@
     </article>
 <?php endwhile; else: ?>
     <p>
-        <?php esc_html_e('Sorry, no posts matched your criteria.'); ?>
+        <?php echo is_search() ? 'No posts matched your search. Try other words, or go to' : 'There are no posts here yet. Go to'; ?>
+        <a href="<?php echo esc_url(home_url('/')); ?>">the newest posts</a>.
     </p>
 <?php endif; ?>
-<div style="padding-bottom: 25px;">
-<div class="alignright"><?php next_posts_link( 'Next page' ); ?></div>
-<div class="alignleft"><?php previous_posts_link( 'Previous page' ); ?></div>
-		</div>
-</section>
+<?php if (is_singular('post')) : ?>
+<?php the_post_navigation(['prev_text' => '<span>Previous post</span> %title', 'next_text' => '<span>Next post</span> %title']); ?>
+<?php elseif (get_next_posts_link() || get_previous_posts_link()) : ?>
+<nav class="pagination" aria-label="Pages">
+    <div><?php previous_posts_link('Previous page'); ?></div>
+    <div><?php next_posts_link('Next page'); ?></div>
+</nav>
+<?php endif; ?>
+</main>
 
 <?php get_sidebar(); ?>
 <?php get_footer(); ?>
