@@ -37,7 +37,7 @@
         <a href="<?php echo esc_url(home_url('/')); ?>">the newest posts</a>.
     </p>
 <?php endif; ?>
-<?php if (is_single()) : ?>
+<?php if (is_singular('post')) : ?>
 <?php the_post_navigation(['prev_text' => '<span>Previous post</span> %title', 'next_text' => '<span>Next post</span> %title']); ?>
 <?php elseif (get_next_posts_link() || get_previous_posts_link()) : ?>
 <nav class="pagination" aria-label="Pages">

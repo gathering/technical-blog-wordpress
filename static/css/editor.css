@@ -92,7 +92,22 @@ pre code {
     background: none;
 }
 
+/* Long lines scroll, as on the site. The editor sets its own wrapping on the
+   text being edited, in a style attribute. */
+pre.wp-block-code code {
+    white-space: pre !important;
+    overflow-wrap: normal;
+}
+
 img { border-radius: 2%; }
+
+/* As wide as the column, as on the site. Only the site knows which images are
+   small: it shows those under 400 pixels wide in their own size. */
+.wp-block-image:not(.is-resized):not(.alignleft):not(.alignright) > div,
+.wp-block-image:not(.is-resized):not(.alignleft):not(.alignright) img {
+    width: 100% !important;
+    height: auto !important;
+}
 
 figcaption {
     color: #fff;

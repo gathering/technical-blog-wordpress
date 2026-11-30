@@ -294,14 +294,13 @@ article .blocks-gallery-grid img.small-image {
     }
 }
 
-@media (max-width: 799px) {
-    /* The padding is room for a focus outline, which this would clip. */
-    .left-content {
-        overflow-x: auto;
-        margin-left: -6px;
-        margin-right: -6px;
-        padding: 0 6px;
-    }
+/* Something too wide, such as a table, scrolls in the column. The padding is
+   room for a focus outline, which this would clip. */
+.left-content {
+    overflow-x: auto;
+    margin-left: -6px;
+    margin-right: -6px;
+    padding: 0 6px;
 }
 
 /* A long link or word breaks instead of sticking out of the post. */
@@ -411,12 +410,14 @@ figure {
 
 /* A link in inline code is lighter, to be readable on its background. */
 a code,
-code a {
+code a,
+article pre a {
     color: #B0C67E;
 }
 
 a:hover code,
-code a:hover {
+code a:hover,
+article pre a:hover {
     color: #fff;
 }
 

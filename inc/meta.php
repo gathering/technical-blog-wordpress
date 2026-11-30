@@ -8,9 +8,11 @@ function technical_description($post)
     $text = $post->post_excerpt !== ''
         ? $post->post_excerpt
         : excerpt_remove_blocks(strip_shortcodes($post->post_content));
-    // A space where a tag was, so that two paragraphs do not run together.
-    $text = html_entity_decode(wp_strip_all_tags(str_replace('<', ' <', $text)), ENT_QUOTES, 'UTF-8');
-    return wp_trim_words($text, 30, '…');
+    // A "<" that starts no tag is text. A space where a tag was, so that two
+    // paragraphs do not run together. Entities are decoded later: a decoded
+    // "<" would look like a tag here.
+    $text = preg_replace('~<(?![a-z/!])~i', '&lt;', $text) ?? $text;
+    return wp_trim_words(str_replace('<', ' <', $text), 30, '…');
 }
 
 // The image of a link preview: the featured image, the first image in the
@@ -29,7 +31,9 @@ function technical_share_image($post)
                 continue;
             }
             // An image that is gone, or on someone else's site, is no preview.
-            if (technical_local_image($src)) {
+            // Nor is an icon.
+            $size = technical_image_size($src);
+            if ($size && $size[0] >= 200) {
                 return str_starts_with($src, '/') && !str_starts_with($src, '//')
                     ? home_url($src)
                     : set_url_scheme($src, 'https' === wp_parse_url(home_url(), PHP_URL_SCHEME) ? 'https' : 'http');

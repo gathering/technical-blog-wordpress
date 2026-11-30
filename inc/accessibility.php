@@ -1,6 +1,6 @@
 <?php
 // A link around an image without alt text has no name. It gets the image's
-// caption as one, or else "Open image".
+// caption as one, or else "Open image" or "Open link".
 function technical_name_image_links($html)
 {
     $names = [];      // The number of a link in the post => its new name.
@@ -9,15 +9,22 @@ function technical_name_image_links($html)
     $count = 0;
     $captions = 0;
     $tags = new WP_HTML_Tag_Processor($html);
+    // An attribute without a value, such as a bare alt, is true and has no text.
+    $text_of = function ($attribute) use ($tags) {
+        $value = $tags->get_attribute($attribute);
+        return is_string($value) ? trim($value) : '';
+    };
     while ($tags->next_token()) {
         $token = $tags->get_token_name();
         $closes = $tags->is_tag_closer();
         if ($token === 'A' && !$closes) {
-            $label = trim((string) $tags->get_attribute('aria-label') . $tags->get_attribute('aria-labelledby') . $tags->get_attribute('title'));
-            $link = ['number' => $count++, 'named' => $label !== '', 'image' => false];
+            $label = $text_of('aria-label') . $text_of('aria-labelledby') . $text_of('title');
+            $href = (string) wp_parse_url($text_of('href'), PHP_URL_PATH);
+            $name = preg_match('/\.(jpe?g|png|gif|webp|avif|svg)$/i', $href) ? 'Open image' : 'Open link';
+            $link = ['number' => $count++, 'named' => $label !== '', 'image' => false, 'name' => $name];
         } elseif ($token === 'A') {
             if ($link && $link['image'] && !$link['named']) {
-                $names[$link['number']] = 'Open image';
+                $names[$link['number']] = $link['name'];
                 if ($figures) {
                     $figures[count($figures) - 1]['links'][] = $link['number'];
                 }
@@ -25,7 +32,7 @@ function technical_name_image_links($html)
             $link = null;
         } elseif ($token === 'IMG' && $link) {
             $link['image'] = true;
-            $link['named'] = $link['named'] || trim((string) $tags->get_attribute('alt')) !== '';
+            $link['named'] = $link['named'] || $text_of('alt') !== '';
         } elseif ($token === 'FIGURE' && !$closes) {
             $figures[] = ['caption' => '', 'links' => []];
         } elseif ($token === 'FIGURE' && $figures) {
@@ -65,7 +72,9 @@ function technical_focusable_code($html)
 {
     $tags = new WP_HTML_Tag_Processor($html);
     while ($tags->next_tag('pre')) {
-        if ($tags->get_attribute('tabindex') === null) {
+        // Verse and preformatted text are no code, and wrap.
+        $wraps = $tags->has_class('wp-block-verse') || $tags->has_class('wp-block-preformatted');
+        if (!$wraps && $tags->get_attribute('tabindex') === null) {
             $tags->set_attribute('tabindex', '0');
             $tags->set_attribute('role', 'group');
             $tags->set_attribute('aria-label', 'Code');
