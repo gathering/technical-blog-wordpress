@@ -212,11 +212,30 @@ article pre.wp-block-code code {
     overflow-wrap: normal;
 }
 
-img {
+/* Not a small image: it keeps the width it has in the HTML, so that its
+   space is there before it loads. */
+img:where(:not(.small-image)) {
     width: 100%;
+}
+
+img {
     height: auto;
     margin: 10px 0 10px 0;
     border-radius: 2%;
+}
+
+/* inc/images.php marks images under 400 pixels wide. They are not stretched,
+   except in a gallery, which sizes its own images. */
+article img.small-image {
+    display: block;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+article .wp-block-gallery img.small-image,
+article .blocks-gallery-grid img.small-image {
+    width: 100%;
 }
 
 .collaborators img {
@@ -228,44 +247,48 @@ img {
     margin-top: 40px;
 }
 
-@media (min-width: 720px) {
-    .left-content {
-        float: left;
-        width: 640px;
-    }
+/* Room for the words of a post, and for a grid column to shrink. */
+.left-content {
+    min-width: 0;
+}
 
-    .right-content {
-        float: right;
-        width: 300px;
+.left-content:focus {
+    outline: none;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+/* The sidebar is next to the posts when there is room, and else after them. */
+@media (min-width: 800px) {
+    .columns {
+        display: grid;
+        grid-template-columns: minmax(0, 640px) 300px;
+        justify-content: space-between;
+        column-gap: 20px;
     }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 799px) {
     .left-content {
-        width: 100%;
         overflow-x: auto;
     }
-
-    .right-content {
-        display: none;
-    }
 }
 
-@media (max-width: 720px) {
-    .container {
-        margin-right: auto;
-        margin-left: auto;
-        padding-left: 10px;
-        padding-right: 10px;
-    }
+/* A long link or word breaks instead of sticking out of the post. */
+article,
+.page-title,
+.post-navigation {
+    overflow-wrap: break-word;
 }
 
-@media (min-width: 720px) {
-    .container {
-        width: 960px;
-        margin-right: auto;
-        margin-left: auto;
-    }
+article iframe,
+article video,
+article .wp-caption {
+    max-width: 100%;
 }
 
 .meta {
@@ -284,7 +307,7 @@ img {
 }
 
 .collaborators {
-    background: #95AB63;
+    background: #5C6D36;
     color: #fff;
     box-sizing: border-box;
     padding-bottom: 25px;
@@ -308,7 +331,7 @@ img {
 }
 
 .collaborators-header {
-    background-color: rgba(255, 255, 255, .15);
+    background-color: rgba(0, 0, 0, .15);
     padding: 10px 15px;
     border-bottom: 1px solid rgba(255, 255, 255, .2);
 }
@@ -358,4 +381,117 @@ font-size: 14px;
 
 figure {
   margin: 10px;
+}
+
+/* A link in inline code is lighter, to be readable on its background. */
+a code,
+code a {
+    color: #B0C67E;
+}
+
+a:hover code,
+code a:hover {
+    color: #fff;
+}
+
+.page-title {
+    margin-bottom: 30px;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.pagination,
+.post-navigation .nav-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.post-navigation .nav-next {
+    margin-left: auto;
+    text-align: right;
+}
+
+.post-navigation span {
+    display: block;
+    font-size: 13px;
+    color: #fff;
+}
+
+.search-box {
+    margin-bottom: 45px;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    max-width: 400px;
+}
+
+.search-form label {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-field,
+.search-submit {
+    box-sizing: border-box;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    background: #424242;
+    border: 1px solid #8a8a8a;
+    border-radius: 3px;
+}
+
+.search-field {
+    width: 100%;
+}
+
+.search-field::placeholder {
+    color: #ccc;
+    opacity: 1;
+}
+
+.search-submit {
+    cursor: pointer;
+}
+
+#main-footer {
+    margin-top: 40px;
+    padding: 25px 0;
+    font-size: 16px;
+    background-color: #10222B;
+}
+
+#main-footer a {
+    margin-right: 20px;
+}
+
+/* For screen readers only. The skip link shows when it has focus. */
+.screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link:focus {
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 8px 14px;
+    clip-path: none;
+    color: #fff;
+    background: #303030;
 }

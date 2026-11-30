@@ -7,14 +7,15 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
 <header id="main-header">
-    <section class="container">
+    <div class="container">
         <a href="<?php echo esc_url(home_url('/')); ?>">
             The Gathering
             <span class="header-link-separator">Technical blog</span>
 
         </a>
-    </section>
+    </div>
 </header>
 
-<div class="container">
+<div class="container columns">
