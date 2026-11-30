@@ -4,12 +4,6 @@
         <h2>About</h2>
         <p>TG - Technical Blog is the unofficial rambling place for <a href="https://tg.no">The Gathering</a>. </p>
     </div>
-    <?php if ($GLOBALS['wp_query']->post_count) : // A page without posts has a search of its own. ?>
-    <div class="search-box">
-        <h2>Search</h2>
-        <?php get_search_form(); ?>
-    </div>
-    <?php endif; ?>
     <nav class="crew-list" aria-label="Filter posts by crew">
         <h2>Filter posts by crew</h2>
         <ul><?php wp_list_categories(['title_li' => '']); ?></ul>

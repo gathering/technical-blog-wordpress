@@ -36,7 +36,6 @@
         <?php echo is_search() ? 'No posts matched your search. Try other words, or go to' : 'There are no posts here yet. Go to'; ?>
         <a href="<?php echo esc_url(home_url('/')); ?>">the newest posts</a>.
     </p>
-    <?php get_search_form(); ?>
 <?php endif; ?>
 <?php if (is_single()) : ?>
 <?php the_post_navigation(['prev_text' => '<span>Previous post</span> %title', 'next_text' => '<span>Next post</span> %title']); ?>

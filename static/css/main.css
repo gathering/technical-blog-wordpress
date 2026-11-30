@@ -419,10 +419,6 @@ code a:hover {
     color: #fff;
 }
 
-.search-box {
-    margin-bottom: 45px;
-}
-
 .search-form {
     display: flex;
     gap: 8px;
