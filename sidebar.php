@@ -2,7 +2,7 @@
 <section class="right-content">
     <div class="about">
         <h2>About</h2>
-        <p>TG - Technical Blog is the unofficial rambling place for <a href="https://gathering.org">The Gathering</a>. </p>
+        <p>TG - Technical Blog is the unofficial rambling place for <a href="https://tg.no">The Gathering</a>. </p>
     </div>
     <div class="crew-list">
         <h2>Filter posts by crew</h2>
@@ -11,7 +11,7 @@
     <div class="data-box">
         <h2>Related sites</h2>
         <ul>
-            <li><a href="https://gathering.org/">The Gathering</a></li>
+            <li><a href="https://tg.no/">The Gathering</a></li>
             <li><a href="https://github.com/gathering">The Gathering GitHub</a></li>
             <li><a href="https://kandu.no/">KANDU</a></li>
         </ul>
