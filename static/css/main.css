@@ -41,7 +41,14 @@ h3 {
 
 /* An h1 inside the text, after the post's title. */
 article h1:not(:first-child) {
-    margin-top: 40px;
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 30px 0 10px 0;
+}
+
+/* Without this, a link in it has the size of the post's title. */
+article h1:not(:first-child) a {
+    font-size: inherit;
 }
 
 /* Headings in a post. The sidebar's h2 keeps the size above. */
@@ -55,13 +62,13 @@ article h6 {
 }
 
 article h2 {
-    font-size: 28px;
-    margin: 40px 0 12px 0;
+    font-size: 22px;
+    margin: 30px 0 10px 0;
 }
 
 article h3 {
-    font-size: 22px;
-    margin: 30px 0 10px 0;
+    font-size: 20px;
+    margin: 25px 0 8px 0;
 }
 
 article h4,
@@ -218,7 +225,7 @@ img {
 
 .left-content,
 .right-content {
-    margin-top: 65px;
+    margin-top: 40px;
 }
 
 @media (min-width: 720px) {
