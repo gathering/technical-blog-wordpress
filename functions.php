@@ -3,6 +3,7 @@ require get_template_directory() . '/inc/images.php';
 require get_template_directory() . '/inc/meta.php';
 require get_template_directory() . '/inc/comments.php';
 require get_template_directory() . '/inc/accessibility.php';
+require get_template_directory() . '/inc/matomo.php';
 
 // What the theme asks of WordPress: a title per page, the RSS feed links,
 // HTML5 markup, embeds that scale and featured images (for link previews).
